@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
-import { companyPages, servicePages, site, telHref } from "@/lib/site";
+import { companyPages, mailHref, servicePages, site, telHref } from "@/lib/site";
 
 const linkClass =
   "rounded-md px-3 py-2 text-[0.9375rem] font-semibold text-navy-900 hover:bg-navy-50 aria-[current=page]:text-orange-700";
@@ -91,22 +91,24 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          {telHref ? (
-            <a
-              href={telHref}
-              className="btn btn-primary !min-h-10 !px-4"
-              aria-label={`Call us on ${site.phoneDisplay}`}
-            >
-              <Icon name="phone" className="h-4 w-4" />
-              <span className="hidden sm:inline">{site.phoneDisplay}</span>
-              <span className="sm:hidden">Call</span>
-            </a>
-          ) : (
-            <Link href="/contact" className="btn btn-primary !min-h-10 !px-4">
-              Contact us
-            </Link>
-          )}
+        <div className="flex items-center gap-3">
+          <a
+            href={mailHref}
+            className="hidden xl:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-navy-950 transition-colors"
+          >
+            <Icon name="mail" className="h-4 w-4 text-orange-600" />
+            <span>{site.email}</span>
+          </a>
+
+          <a
+            href={telHref}
+            className="btn btn-primary !min-h-10 !px-3.5 sm:!px-4 font-bold shadow-sm hover:shadow-md transition-all text-xs sm:text-sm"
+            aria-label={`Call us on ${site.phoneDisplay}`}
+          >
+            <Icon name="phone" className="h-4 w-4" />
+            <span>Call: {site.phoneDisplay}</span>
+          </a>
+
           <button
             ref={toggleRef}
             type="button"
@@ -124,6 +126,24 @@ export function Header() {
       {mobileOpen && (
         <nav id="mobile-menu" aria-label="Mobile" className="border-t border-line bg-white lg:hidden">
           <div className="container-page max-h-[calc(100dvh-4rem)] overflow-y-auto py-4">
+            <div className="mb-4 rounded-xl border border-orange-200 bg-orange-50/70 p-4">
+              <p className="text-xs font-bold uppercase tracking-wider text-orange-700">Need Immediate Assistance?</p>
+              <a
+                href={telHref}
+                className="mt-2 btn btn-primary w-full !text-base font-bold shadow-sm flex items-center justify-center gap-2"
+              >
+                <Icon name="phone" className="h-5 w-5" />
+                <span>Call {site.phoneDisplay}</span>
+              </a>
+              <a
+                href={mailHref}
+                className="mt-3 flex items-center justify-center gap-2 text-xs font-semibold text-navy-900 hover:text-orange-700"
+              >
+                <Icon name="mail" className="h-4 w-4 text-orange-600" />
+                <span>{site.email}</span>
+              </a>
+            </div>
+
             <p className="eyebrow mb-1 px-3">Services</p>
             <ul className="mb-3">
               {servicePages.map((s) => (

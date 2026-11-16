@@ -33,31 +33,36 @@ export default function ContactPage() {
           </div>
 
           <aside className="space-y-6" aria-label="Other ways to reach us">
-            <div className="card p-6">
-              <h2 className="text-xl">Prefer to talk?</h2>
-              <ul className="mt-4 space-y-4">
-                {telHref && (
-                  <li className="flex gap-3">
-                    <Icon name="phone" className="mt-0.5 h-5 w-5 flex-none text-orange-700" />
-                    <span>
-                      <a href={telHref} className="block font-display text-lg font-bold text-navy-900 hover:underline">
-                        {site.phoneDisplay}
-                      </a>
-                      {site.hours && <span className="text-sm text-muted">{site.hours}</span>}
-                    </span>
-                  </li>
+            <div className="card p-6 border-2 border-orange-500/40 bg-gradient-to-br from-orange-50/60 via-amber-50/30 to-white shadow-sm">
+              <div className="flex items-center gap-2 mb-2">
+                <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="text-xs font-bold uppercase tracking-wider text-orange-700">Immediate Phone Support</span>
+              </div>
+              <h2 className="text-xl font-extrabold text-navy-950">Prefer to speak to an agent?</h2>
+              <p className="mt-1 text-sm text-muted">Call our toll-free support line for direct guidance.</p>
+              <a
+                href={telHref}
+                className="mt-4 btn btn-primary w-full !text-base font-bold shadow-md flex items-center justify-center gap-2"
+              >
+                <Icon name="phone" className="h-5 w-5" />
+                <span>Call {site.phoneDisplay}</span>
+              </a>
+              <div className="mt-4 pt-4 border-t border-line space-y-3 text-sm">
+                <div className="flex items-center gap-2.5">
+                  <Icon name="mail" className="h-4 w-4 text-orange-700" />
+                  <a href={mailHref} className="font-semibold text-navy-900 hover:text-orange-700 hover:underline">
+                    {site.email}
+                  </a>
+                </div>
+                {site.hours && (
+                  <div className="flex items-center gap-2.5 text-muted">
+                    <Icon name="clock" className="h-4 w-4 text-slate-400" />
+                    <span>{site.hours}</span>
+                  </div>
                 )}
-                {mailHref && (
-                  <li className="flex gap-3">
-                    <Icon name="mail" className="mt-0.5 h-5 w-5 flex-none text-orange-700" />
-                    <a href={mailHref} className="font-semibold text-navy-900 hover:underline">
-                      {site.email}
-                    </a>
-                  </li>
-                )}
-                <li className="flex gap-3">
-                  <Icon name="pin" className="mt-0.5 h-5 w-5 flex-none text-orange-700" />
-                  <address className="text-sm not-italic text-muted">
+                <div className="flex items-start gap-2.5 text-muted pt-1">
+                  <Icon name="pin" className="mt-0.5 h-4 w-4 text-orange-700 shrink-0" />
+                  <address className="not-italic text-xs">
                     {site.legalName ? (
                       <strong className="block text-navy-900">{site.legalName}</strong>
                     ) : (
@@ -69,13 +74,8 @@ export default function ContactPage() {
                       </span>
                     ))}
                   </address>
-                </li>
-                {!telHref && !mailHref && (
-                  <li className="text-muted">
-                    The enquiry form is the quickest way to reach us. We&apos;ll reply using the method you choose.
-                  </li>
-                )}
-              </ul>
+                </div>
+              </div>
             </div>
 
             <div className="rounded-2xl bg-navy-50 p-6">

@@ -11,16 +11,15 @@ const clean = (value: string | undefined) => value?.trim() ?? "";
 /** Keep only characters that are valid in a tel: URL. */
 const toTelNumber = (value: string) => value.replace(/[^\d+]/g, "");
 
-const phoneRaw =
-  process.env.NEXT_PUBLIC_SUPPORT_PHONE !== undefined
-    ? clean(process.env.NEXT_PUBLIC_SUPPORT_PHONE)
-    : "+18887114902";
+const rawEnvPhone = clean(process.env.NEXT_PUBLIC_SUPPORT_PHONE);
+const phoneRaw = rawEnvPhone || "+18887114902";
 const phone = toTelNumber(phoneRaw);
 
-const emailRaw =
-  process.env.NEXT_PUBLIC_SUPPORT_EMAIL !== undefined
-    ? clean(process.env.NEXT_PUBLIC_SUPPORT_EMAIL)
-    : "support@radiosatscare.com";
+const rawEnvDisplay = clean(process.env.NEXT_PUBLIC_SUPPORT_PHONE_DISPLAY);
+const phoneDisplay = rawEnvDisplay || "(888) 711-4902";
+
+const rawEnvEmail = clean(process.env.NEXT_PUBLIC_SUPPORT_EMAIL);
+const emailRaw = rawEnvEmail || "support@radiosatscare.com";
 
 /** Business postal address. Single source for the footer, Contact, About, legal pages and structured data. */
 export const businessAddress = {
@@ -40,14 +39,12 @@ export const site = {
   name: "RadioSatCare",
   tagline: "Independent car satellite radio assistance",
   url: (clean(process.env.NEXT_PUBLIC_SITE_URL) || "https://radiosatscare.com").replace(/\/+$/, ""),
-  /** E.164-style number used in tel: links. Empty when not configured. */
+  /** E.164-style number used in tel: links. */
   phone,
   /** Human readable number; falls back to the raw configured value. */
-  phoneDisplay:
-    clean(process.env.NEXT_PUBLIC_SUPPORT_PHONE_DISPLAY) ||
-    (phoneRaw === "+18887114902" ? "(888) 711-4902" : phoneRaw),
+  phoneDisplay,
   email: emailRaw,
-  hours: clean(process.env.NEXT_PUBLIC_SUPPORT_HOURS),
+  hours: clean(process.env.NEXT_PUBLIC_SUPPORT_HOURS) || "Mon–Sun: 8:00 AM – 9:00 PM EST",
   legalName: clean(process.env.NEXT_PUBLIC_BUSINESS_LEGAL_NAME),
   /** Address as separate display lines, and as a single comma-separated string. */
   addressLines,
@@ -56,8 +53,8 @@ export const site = {
   year: clean(process.env.NEXT_PUBLIC_BUILD_YEAR) || "2026",
 } as const;
 
-export const telHref = site.phone ? `tel:${site.phone}` : "";
-export const mailHref = site.email ? `mailto:${site.email}` : "";
+export const telHref = `tel:${site.phone}`;
+export const mailHref = `mailto:${site.email}`;
 
 /** Pages shown in navigation, footer and sitemap. */
 export const servicePages = [

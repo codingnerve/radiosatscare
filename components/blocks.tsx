@@ -116,20 +116,22 @@ export function ContactCta({
           </h2>
           <p className="mt-3 text-lg text-muted">{text}</p>
         </div>
-        <div className="flex flex-wrap gap-3">
-          <Link href="/contact" className="btn btn-primary shadow-sm hover:shadow-md">
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href={telHref}
+            className="btn btn-primary !text-base font-bold shadow-md hover:shadow-lg flex items-center gap-2"
+          >
+            <Icon name="phone" className="h-5 w-5" /> Call {site.phoneDisplay}
+          </a>
+          <Link href="/contact" className="btn btn-secondary !text-base">
             Send an enquiry
           </Link>
-          {telHref && (
-            <a href={telHref} className="btn btn-secondary">
-              <Icon name="phone" className="h-5 w-5 text-orange-600" /> {site.phoneDisplay}
-            </a>
-          )}
-          {mailHref && (
-            <a href={mailHref} className="btn btn-secondary">
-              <Icon name="mail" className="h-5 w-5 text-orange-600" /> {site.email}
-            </a>
-          )}
+          <a
+            href={mailHref}
+            className="btn btn-secondary !text-base flex items-center gap-2"
+          >
+            <Icon name="mail" className="h-5 w-5 text-orange-600" /> {site.email}
+          </a>
         </div>
       </div>
     </section>

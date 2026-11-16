@@ -11,7 +11,7 @@ import {
   fieldErrors,
   issueCategories,
 } from "@/lib/enquiry-schema";
-import { site, telHref } from "@/lib/site";
+import { mailHref, site, telHref } from "@/lib/site";
 
 type Values = {
   fullName: string;
@@ -281,27 +281,27 @@ export function EnquiryForm({ variant = "full", defaultCategory }: Props) {
 
   return (
     <form onSubmit={onSubmit} noValidate aria-label="Service request" className="space-y-4">
-      {telHref && (
-        <div className="flex flex-col gap-3 rounded-2xl border border-orange-500/30 bg-gradient-to-r from-orange-50 to-amber-50/70 p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-600 text-white shadow-sm">
-              <Icon name="phone" className="h-5 w-5" />
-            </span>
-            <div>
-              <p className="font-display text-sm font-bold text-navy-950 sm:text-base">Prefer to call directly?</p>
-              <p className="text-xs text-muted">Skip the form and talk to our team right away</p>
-            </div>
+      <div className="flex flex-col gap-3 rounded-2xl border-2 border-orange-500/40 bg-gradient-to-r from-orange-50 via-amber-50/70 to-orange-50 p-4 sm:flex-row sm:items-center sm:justify-between shadow-xs">
+        <div className="flex items-center gap-3">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-600 text-white shadow-md">
+            <Icon name="phone" className="h-6 w-6" />
+          </span>
+          <div>
+            <p className="font-display text-sm font-extrabold text-navy-950 sm:text-base">Want an answer right now?</p>
+            <p className="text-xs text-muted">
+              Call our agents at <a href={telHref} className="font-bold text-orange-700 underline">{site.phoneDisplay}</a> or email <a href={mailHref} className="font-semibold text-navy-900 underline">{site.email}</a>
+            </p>
           </div>
-          <a
-            href={telHref}
-            className="btn btn-primary !min-h-10 !px-4 text-sm font-bold flex items-center justify-center gap-2 shrink-0 shadow-sm"
-            aria-label={`Call us directly on ${site.phoneDisplay}`}
-          >
-            <Icon name="phone" className="h-4 w-4" />
-            <span>Call {site.phoneDisplay}</span>
-          </a>
         </div>
-      )}
+        <a
+          href={telHref}
+          className="btn btn-primary !min-h-11 !px-5 text-sm font-extrabold flex items-center justify-center gap-2 shrink-0 shadow-md hover:shadow-lg transition-all"
+          aria-label={`Call us directly on ${site.phoneDisplay}`}
+        >
+          <Icon name="phone" className="h-4 w-4" />
+          <span>Call {site.phoneDisplay}</span>
+        </a>
+      </div>
 
       {(errorList.length > 0 || serverMessage) && (
         <div

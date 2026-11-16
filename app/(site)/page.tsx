@@ -6,7 +6,7 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 import { Icon } from "@/components/Icon";
 import { commonIssues, generalFaqs, steps, vehicleInfo, whyChoose } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
-import { site, telHref } from "@/lib/site";
+import { mailHref, site, telHref } from "@/lib/site";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -44,21 +44,39 @@ export default function HomePage() {
               Activation, signal drops, missing channels or a confusing renewal: tell us what the radio is doing and
               we&apos;ll guide you to the right next step.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#enquiry" className="btn btn-primary shadow-sm hover:shadow-md">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href={telHref}
+                className="btn btn-primary !text-base !px-6 !py-3.5 shadow-lg shadow-orange-500/25 hover:shadow-xl font-bold flex items-center gap-2.5 transition-transform hover:-translate-y-0.5"
+              >
+                <Icon name="phone" className="h-5 w-5" />
+                <span>Call {site.phoneDisplay}</span>
+              </a>
+              <a href="#enquiry" className="btn btn-secondary !text-base !px-5 !py-3.5">
                 Send an enquiry
               </a>
-              {telHref ? (
-                <a href={telHref} className="btn btn-secondary">
-                  <Icon name="phone" className="h-5 w-5 text-orange-600" /> Call {site.phoneDisplay}
-                </a>
-              ) : (
-                <a href="#how-it-works" className="btn btn-secondary">
-                  See how it works
-                </a>
-              )}
             </div>
-            <ul className="mt-8 grid gap-3 text-[0.9375rem] text-muted sm:grid-cols-1">
+
+            {/* High-visibility direct contact box */}
+            <div className="mt-6 flex flex-wrap items-center gap-3 sm:gap-5 text-sm text-slate-700 bg-white/90 p-3.5 rounded-xl border border-orange-200/60 shadow-xs">
+              <div className="flex items-center gap-2">
+                <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="font-bold text-navy-950">Direct Phone:</span>
+                <a href={telHref} className="font-extrabold text-orange-700 hover:underline">
+                  {site.phoneDisplay}
+                </a>
+              </div>
+              <span className="hidden sm:inline text-slate-300">|</span>
+              <div className="flex items-center gap-2">
+                <Icon name="mail" className="h-4 w-4 text-orange-600" />
+                <span className="font-medium text-slate-600">Email:</span>
+                <a href={mailHref} className="font-semibold text-navy-950 hover:text-orange-700 hover:underline">
+                  {site.email}
+                </a>
+              </div>
+            </div>
+
+            <ul className="mt-7 grid gap-2.5 text-[0.9375rem] text-muted sm:grid-cols-1">
               {[
                 "Independent: we are not your radio provider",
                 "Reply by phone or email, your choice",
@@ -89,9 +107,23 @@ export default function HomePage() {
                   <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
                   Live Satellite Signal
                 </div>
-                <div className="absolute bottom-3 inset-x-3 rounded-lg bg-white/95 p-3 text-xs text-navy-900 shadow-md backdrop-blur">
-                  <p className="font-bold text-navy-950">In-Car Satellite Audio Assistance</p>
-                  <p className="text-muted mt-0.5">Direct answers for activation, antenna signals & plan renewals.</p>
+                <div className="absolute bottom-3 inset-x-3 rounded-xl bg-white/95 p-3.5 shadow-lg backdrop-blur border border-white/50">
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-orange-700">Immediate Phone Assistance</p>
+                      <a href={telHref} className="text-base sm:text-lg font-extrabold text-navy-950 hover:text-orange-600 block">
+                        {site.phoneDisplay}
+                      </a>
+                      <p className="text-[11px] text-muted">Direct answers · Activation, Signal & Renewals</p>
+                    </div>
+                    <a
+                      href={telHref}
+                      className="flex-none flex h-11 w-11 items-center justify-center rounded-full bg-orange-500 text-white shadow-md hover:bg-orange-600 transition-transform hover:scale-105"
+                      aria-label={`Call ${site.phoneDisplay}`}
+                    >
+                      <Icon name="phone" className="h-5 w-5" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

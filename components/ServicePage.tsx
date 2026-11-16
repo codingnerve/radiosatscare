@@ -4,6 +4,7 @@ import { Checklist, ContactCta, FaqAccordion, PageHero } from "./blocks";
 import { EnquiryForm } from "./EnquiryForm";
 import { Icon } from "./Icon";
 import { services, type ServiceContent } from "@/lib/content";
+import { mailHref, site, telHref } from "@/lib/site";
 
 const serviceImages: Record<string, string> = {
   "radio-activation": "/images/service-activation.jpg",
@@ -99,10 +100,33 @@ export function ServicePage({ service }: { service: ServiceContent }) {
             </div>
           </div>
 
-          <aside id="enquiry" aria-labelledby="aside-heading" className="lg:sticky lg:top-24 lg:self-start">
+          <aside id="enquiry" aria-labelledby="aside-heading" className="lg:sticky lg:top-24 lg:self-start space-y-5">
+            <div className="rounded-2xl border-2 border-orange-500/40 bg-gradient-to-br from-orange-50 via-amber-50/50 to-white p-5 shadow-sm">
+              <div className="flex items-center gap-2">
+                <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                <p className="eyebrow !text-orange-700">Immediate Phone Support</p>
+              </div>
+              <h3 className="mt-1 text-xl font-extrabold text-navy-950">Prefer to speak to an agent?</h3>
+              <p className="mt-1 text-sm text-muted">Get fast direct guidance on your satellite radio query.</p>
+              <a
+                href={telHref}
+                className="mt-4 btn btn-primary w-full !text-base font-bold shadow-md flex items-center justify-center gap-2"
+              >
+                <Icon name="phone" className="h-5 w-5" />
+                <span>Call {site.phoneDisplay}</span>
+              </a>
+              <div className="mt-3 flex items-center justify-center gap-2 text-xs text-slate-600">
+                <Icon name="mail" className="h-3.5 w-3.5 text-orange-600" />
+                <span>Or email:</span>
+                <a href={mailHref} className="font-semibold text-navy-900 hover:text-orange-700 hover:underline">
+                  {site.email}
+                </a>
+              </div>
+            </div>
+
             <div className="card p-5 sm:p-7">
               <h2 id="aside-heading" className="text-2xl">
-                Ask about this
+                Send an online query
               </h2>
               <p className="mt-2 mb-5 text-sm text-muted">
                 Describe what you&apos;re seeing and we&apos;ll reply with practical next steps.

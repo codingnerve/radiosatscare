@@ -36,23 +36,19 @@ export function Footer() {
         <div>
           <h2 className="mb-3 font-display text-sm font-bold uppercase tracking-[0.12em] !text-white">Contact</h2>
           <ul className="space-y-3 text-sm">
-            {telHref && (
-              <li>
-                <a href={telHref} className="inline-flex items-center gap-2 font-semibold text-white hover:text-orange-500">
-                  <Icon name="phone" className="h-4 w-4" /> {site.phoneDisplay}
-                </a>
-              </li>
-            )}
-            {mailHref && (
-              <li>
-                <a href={mailHref} className="inline-flex items-center gap-2 hover:text-white">
-                  <Icon name="mail" className="h-4 w-4" /> {site.email}
-                </a>
-              </li>
-            )}
+            <li>
+              <a href={telHref} className="inline-flex items-center gap-2 font-bold text-white hover:text-orange-400 text-base">
+                <Icon name="phone" className="h-4 w-4 text-orange-500" /> {site.phoneDisplay}
+              </a>
+            </li>
+            <li>
+              <a href={mailHref} className="inline-flex items-center gap-2 font-medium text-slate-200 hover:text-orange-400">
+                <Icon name="mail" className="h-4 w-4 text-orange-500" /> {site.email}
+              </a>
+            </li>
             {site.hours && (
-              <li className="flex items-start gap-2">
-                <Icon name="clock" className="mt-0.5 h-4 w-4 flex-none" /> {site.hours}
+              <li className="flex items-start gap-2 text-slate-300">
+                <Icon name="clock" className="mt-0.5 h-4 w-4 flex-none text-slate-400" /> {site.hours}
               </li>
             )}
             <li>
