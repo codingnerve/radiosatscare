@@ -91,7 +91,8 @@ export default function AboutPage() {
                 <dt className="font-semibold text-navy-900">How to reach us</dt>
                 <dd className="text-muted">
                   The <Link href="/contact" className="font-semibold text-orange-700 underline underline-offset-2">enquiry form</Link>
-                  {site.phoneDisplay && <> or by phone on {site.phoneDisplay}</>}.
+                  {site.phoneDisplay && <>, by phone on {site.phoneDisplay}</>}
+                  {site.email && <>, or by email at <a href={`mailto:${site.email}`} className="font-semibold text-orange-700 underline underline-offset-2">{site.email}</a></>}.
                 </dd>
               </div>
               <div>

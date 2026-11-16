@@ -120,15 +120,16 @@ export function ContactCta({
           <Link href="/contact" className="btn btn-primary shadow-sm hover:shadow-md">
             Send an enquiry
           </Link>
-          {telHref ? (
+          {telHref && (
             <a href={telHref} className="btn btn-secondary">
               <Icon name="phone" className="h-5 w-5 text-orange-600" /> {site.phoneDisplay}
             </a>
-          ) : mailHref ? (
+          )}
+          {mailHref && (
             <a href={mailHref} className="btn btn-secondary">
-              <Icon name="mail" className="h-5 w-5 text-orange-600" /> Email us
+              <Icon name="mail" className="h-5 w-5 text-orange-600" /> {site.email}
             </a>
-          ) : null}
+          )}
         </div>
       </div>
     </section>

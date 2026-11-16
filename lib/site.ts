@@ -11,8 +11,16 @@ const clean = (value: string | undefined) => value?.trim() ?? "";
 /** Keep only characters that are valid in a tel: URL. */
 const toTelNumber = (value: string) => value.replace(/[^\d+]/g, "");
 
-const phoneRaw = clean(process.env.NEXT_PUBLIC_SUPPORT_PHONE);
+const phoneRaw =
+  process.env.NEXT_PUBLIC_SUPPORT_PHONE !== undefined
+    ? clean(process.env.NEXT_PUBLIC_SUPPORT_PHONE)
+    : "+18887114902";
 const phone = toTelNumber(phoneRaw);
+
+const emailRaw =
+  process.env.NEXT_PUBLIC_SUPPORT_EMAIL !== undefined
+    ? clean(process.env.NEXT_PUBLIC_SUPPORT_EMAIL)
+    : "support@radiosatscare.com";
 
 /** Business postal address. Single source for the footer, Contact, About, legal pages and structured data. */
 export const businessAddress = {
@@ -35,8 +43,10 @@ export const site = {
   /** E.164-style number used in tel: links. Empty when not configured. */
   phone,
   /** Human readable number; falls back to the raw configured value. */
-  phoneDisplay: clean(process.env.NEXT_PUBLIC_SUPPORT_PHONE_DISPLAY) || phoneRaw,
-  email: clean(process.env.NEXT_PUBLIC_SUPPORT_EMAIL),
+  phoneDisplay:
+    clean(process.env.NEXT_PUBLIC_SUPPORT_PHONE_DISPLAY) ||
+    (phoneRaw === "+18887114902" ? "(888) 711-4902" : phoneRaw),
+  email: emailRaw,
   hours: clean(process.env.NEXT_PUBLIC_SUPPORT_HOURS),
   legalName: clean(process.env.NEXT_PUBLIC_BUSINESS_LEGAL_NAME),
   /** Address as separate display lines, and as a single comma-separated string. */

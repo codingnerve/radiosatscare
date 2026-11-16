@@ -28,7 +28,7 @@ export function SupportBar() {
                 {site.hours}
               </span>
             )}
-            {!telHref && mailHref && (
+            {mailHref && (
               <a href={mailHref} className="inline-flex items-center gap-1.5 font-semibold text-navy-900 hover:text-orange-600 transition-colors">
                 <Icon name="mail" className="h-4 w-4 text-orange-600" />
                 {site.email}
