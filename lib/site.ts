@@ -12,11 +12,11 @@ const clean = (value: string | undefined) => value?.trim() ?? "";
 const toTelNumber = (value: string) => value.replace(/[^\d+]/g, "");
 
 const rawEnvPhone = clean(process.env.NEXT_PUBLIC_SUPPORT_PHONE);
-const phoneRaw = rawEnvPhone || "+18887114902";
+const phoneRaw = rawEnvPhone || "+18444491822";
 const phone = toTelNumber(phoneRaw);
 
 const rawEnvDisplay = clean(process.env.NEXT_PUBLIC_SUPPORT_PHONE_DISPLAY);
-const phoneDisplay = rawEnvDisplay || "(888) 711-4902";
+const phoneDisplay = rawEnvDisplay || "(844) 449-1822";
 
 const rawEnvEmail = clean(process.env.NEXT_PUBLIC_SUPPORT_EMAIL);
 const emailRaw = rawEnvEmail || "support@radiosatscare.com";

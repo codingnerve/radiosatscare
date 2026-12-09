@@ -53,7 +53,7 @@ changing them**; everything else is read at start-up, so restart after changing 
 | `TRUST_PROXY` | Proxy hops in front of the app. Defaults to `1` in production (Nginx) and `0` in development |
 | `RATE_LIMIT_*` | Enquiries per visitor IP (default 5/hour) and a global ceiling |
 
-> `.env.example` is configured with `+18887114902` / `(888) 711-4902`. You can customize it in `.env.local`
+> `.env.example` is configured with `+18444491822` / `(844) 449-1822`. You can customize it in `.env.local`
 > or clear it to hide phone call-to-actions.
 
 ## Commands
