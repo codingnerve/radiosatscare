@@ -3,14 +3,16 @@ import type { NextConfig } from "next";
 const isProd = process.env.NODE_ENV === "production";
 
 // Next.js needs inline scripts for hydration data, so script-src keeps 'unsafe-inline'.
-// Everything else is locked to this origin.
+// Google Tag Manager (and the Google Analytics tags it fires) is the only third party allowed;
+// everything else is locked to this origin.
+const google = "https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com";
 const contentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline' https://*.googletagmanager.com`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  `img-src 'self' data: blob: ${google}`,
   "font-src 'self' data:",
-  "connect-src 'self'",
+  `connect-src 'self' ${google}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
